@@ -1,0 +1,50 @@
+.response-display {
+  margin-bottom: 2rem;
+}
+
+.response-header {
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.response-type-badge {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.response-type-badge.text {
+  background: rgba(52, 211, 153, 0.15);
+  color: #059669;
+}
+
+.response-type-badge.table {
+  background: rgba(59, 130, 246, 0.15);
+  color: #2563eb;
+}
+
+.response-type-badge.chart {
+  background: rgba(139, 92, 246, 0.15);
+  color: #7c3aed;
+}
+
+.response-content {
+  animation: slideIn 0.4s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

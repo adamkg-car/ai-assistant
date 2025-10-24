@@ -1,0 +1,29 @@
+<div class="app-container">
+  <header class="app-header">
+    <h1>AI Chat Assistant</h1>
+    <p class="subtitle">Ask me anything and I'll provide intelligent responses</p>
+  </header>
+  
+  <main class="main-content">
+    <app-query-input (querySubmitted)="onQuerySubmitted($event)"></app-query-input>
+
+    <div class="error-message" *ngIf="errorMessage">
+      <span class="error-icon">⚠</span>
+      {{ errorMessage }}
+    </div>
+
+    <app-response-display [response]="currentResponse"></app-response-display>
+
+    <div class="history-section" *ngIf="conversationHistory.length > 1">
+      <h2 class="history-title">Previous Responses</h2>
+      <div class="history-items">
+        <div class="history-item" *ngFor="let item of conversationHistory.slice(0, -1).reverse()">
+          <div class="history-query">
+            <strong>Q:</strong> {{ item.query }}
+          </div>
+          <app-response-display [response]="item.response"></app-response-display>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

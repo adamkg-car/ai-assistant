@@ -1,0 +1,23 @@
+<div class="query-input-container">
+  <form (ngSubmit)="onSubmit()" class="query-form">
+    <div class="input-wrapper">
+      <textarea
+        [(ngModel)]="query"
+        name="query"
+        placeholder="Ask me anything..."
+        class="query-textarea"
+        rows="3"
+        [disabled]="isLoading"
+        (keydown)="onKeyDown($event)"
+      ></textarea>
+      <button
+        type="submit"
+        class="submit-button"
+        [disabled]="!query.trim() || isLoading"
+      >
+        <span *ngIf="!isLoading">Send</span>
+        <span *ngIf="isLoading" class="loading-spinner"></span>
+      </button>
+    </div>
+  </form>
+</div>

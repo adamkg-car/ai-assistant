@@ -1,0 +1,13 @@
+<div class="response-display" *ngIf="response">
+  <div class="response-header">
+    <span class="response-type-badge" [class]="response.type">
+      {{ response.type | uppercase }}
+    </span>
+  </div>
+
+  <div class="response-content">
+    <app-text-response *ngIf="textData" [data]="textData"></app-text-response>
+    <app-table-response *ngIf="tableData" [data]="tableData"></app-table-response>
+    <app-chart-response *ngIf="chartData" [data]="chartData"></app-chart-response>
+  </div>
+</div>
